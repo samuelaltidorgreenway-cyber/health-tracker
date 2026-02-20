@@ -48,7 +48,7 @@ export function AiInsights({ entries }: AiInsightsProps) {
   };
 
   return (
-    <Card>
+    <Card className="dark:bg-gray-900">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
           <Sparkles className="h-5 w-5 text-violet-500" />
@@ -57,7 +57,7 @@ export function AiInsights({ entries }: AiInsightsProps) {
       </CardHeader>
       <CardContent className="space-y-4">
         <div>
-          <p className="text-sm text-gray-500 mb-2">
+          <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">
             Enter your Anthropic API key to generate AI-powered insights from your health data.
           </p>
           <ApiKeyDialog apiKey={apiKey} onSave={saveKey} />
@@ -84,14 +84,14 @@ export function AiInsights({ entries }: AiInsightsProps) {
         )}
 
         {error && (
-          <div className="rounded-lg bg-red-50 border border-red-200 p-3 text-sm text-red-700">
+          <div className="rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 p-3 text-sm text-red-700 dark:text-red-300">
             {error}
           </div>
         )}
 
         {insights && (
-          <div className="rounded-lg bg-violet-50 border border-violet-200 p-4">
-            <div className="prose prose-sm max-w-none text-gray-700 whitespace-pre-line">
+          <div className="rounded-lg bg-violet-50 dark:bg-violet-900/20 border border-violet-200 dark:border-violet-800 p-4">
+            <div className="prose prose-sm max-w-none text-gray-700 dark:text-gray-300 whitespace-pre-line">
               {insights}
             </div>
           </div>

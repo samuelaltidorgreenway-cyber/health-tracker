@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { Search } from "lucide-react";
+import { Search, ClipboardList, SearchX } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { EntryCard } from "@/components/entry-card";
+import { EmptyState } from "@/components/empty-state";
 import { HealthEntry } from "@/lib/types";
 
 interface SearchEntriesProps {
@@ -41,27 +42,39 @@ export function SearchEntries({ entries }: SearchEntriesProps) {
       </div>
 
       {query.trim() && (
-        <p className="text-sm text-gray-500 mb-3">
+        <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">
           {filtered.length} {filtered.length === 1 ? "result" : "results"} found
         </p>
       )}
 
       {filtered.length === 0 ? (
-        <div className="text-center py-12 text-gray-400">
-          {query.trim() ? (
-            <p className="text-lg">No entries match your search.</p>
-          ) : (
-            <>
-              <p className="text-lg">No entries yet.</p>
-              <p className="text-sm mt-1">Fill out the form above to log your first day!</p>
-            </>
-          )}
-        </div>
+        query.trim() ? (
+          <EmptyState
+            icon={SearchX}
+            title="No entries match your search."
+            subtitle="Try a different keyword or date."
+          />
+        ) : (
+          <EmptyState
+            icon={ClipboardList}
+            title="No entries yet."
+            subtitle="Fill out the form above to log your first day!"
+          />
+        )
       ) : (
         <div className="space-y-4">
-          {filtered.map((entry) => (
-            <EntryCard key={entry.id} entry={entry} />
-          ))}
+          {filtered.map((entry, i) => {
+            const prevEntry = filtered[i + 1];
+            const prevWeight = prevEntry?.weight ?? null;
+            return (
+              <EntryCard
+                key={entry.id}
+                entry={entry}
+                prevWeight={prevWeight}
+                index={i}
+              />
+            );
+          })}
         </div>
       )}
     </div>

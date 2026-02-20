@@ -3,6 +3,7 @@
 import {
   LineChart,
   Line,
+  Area,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -10,6 +11,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ChartTooltip } from "@/components/chart-tooltip";
 import { TimeSeriesPoint } from "@/lib/analysis";
 import { CHART_COLORS } from "@/lib/chart-config";
 
@@ -21,7 +23,7 @@ export function WeightChart({ data }: WeightChartProps) {
   const withWeight = data.filter((d) => d.weight !== null);
   if (withWeight.length < 2) {
     return (
-      <Card>
+      <Card className="dark:bg-gray-900">
         <CardHeader>
           <CardTitle className="text-base">Weight Over Time</CardTitle>
         </CardHeader>
@@ -39,18 +41,31 @@ export function WeightChart({ data }: WeightChartProps) {
   const max = Math.ceil(Math.max(...weights) + 2);
 
   return (
-    <Card>
+    <Card className="dark:bg-gray-900">
       <CardHeader>
         <CardTitle className="text-base">Weight Over Time</CardTitle>
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={250}>
           <LineChart data={data}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-            <XAxis dataKey="dateLabel" tick={{ fontSize: 12 }} />
-            <YAxis domain={[min, max]} tick={{ fontSize: 12 }} unit=" lbs" width={65} />
+            <defs>
+              <linearGradient id="weightGradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor={CHART_COLORS.emerald} stopOpacity={0.3} />
+                <stop offset="100%" stopColor={CHART_COLORS.emerald} stopOpacity={0} />
+              </linearGradient>
+            </defs>
+            <CartesianGrid strokeDasharray="3 3" className="[stroke:#e5e7eb] dark:[stroke:#4b5563]" />
+            <XAxis dataKey="dateLabel" tick={{ fontSize: 12 }} className="[&_text]:fill-gray-500 dark:[&_text]:fill-gray-400" />
+            <YAxis domain={[min, max]} tick={{ fontSize: 12 }} unit=" lbs" width={65} className="[&_text]:fill-gray-500 dark:[&_text]:fill-gray-400" />
             <Tooltip
-              formatter={(value) => [`${value} lbs`, "Weight"]}
+              content={<ChartTooltip formatter={(v) => [`${v} lbs`, "Weight"]} />}
+            />
+            <Area
+              type="monotone"
+              dataKey="weight"
+              fill="url(#weightGradient)"
+              stroke="none"
+              connectNulls
             />
             <Line
               type="monotone"

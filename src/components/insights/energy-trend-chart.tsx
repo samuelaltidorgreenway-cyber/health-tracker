@@ -3,6 +3,7 @@
 import {
   LineChart,
   Line,
+  Area,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -10,6 +11,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ChartTooltip } from "@/components/chart-tooltip";
 import { TimeSeriesPoint } from "@/lib/analysis";
 import { CHART_COLORS } from "@/lib/chart-config";
 
@@ -20,7 +22,7 @@ interface EnergyTrendChartProps {
 export function EnergyTrendChart({ data }: EnergyTrendChartProps) {
   if (data.length < 2) {
     return (
-      <Card>
+      <Card className="dark:bg-gray-900">
         <CardHeader>
           <CardTitle className="text-base">Energy Level Trend</CardTitle>
         </CardHeader>
@@ -34,18 +36,30 @@ export function EnergyTrendChart({ data }: EnergyTrendChartProps) {
   }
 
   return (
-    <Card>
+    <Card className="dark:bg-gray-900">
       <CardHeader>
         <CardTitle className="text-base">Energy Level Trend</CardTitle>
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={250}>
           <LineChart data={data}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-            <XAxis dataKey="dateLabel" tick={{ fontSize: 12 }} />
-            <YAxis domain={[1, 5]} ticks={[1, 2, 3, 4, 5]} tick={{ fontSize: 12 }} width={30} />
+            <defs>
+              <linearGradient id="energyGradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor={CHART_COLORS.blue} stopOpacity={0.3} />
+                <stop offset="100%" stopColor={CHART_COLORS.blue} stopOpacity={0} />
+              </linearGradient>
+            </defs>
+            <CartesianGrid strokeDasharray="3 3" className="[stroke:#e5e7eb] dark:[stroke:#4b5563]" />
+            <XAxis dataKey="dateLabel" tick={{ fontSize: 12 }} className="[&_text]:fill-gray-500 dark:[&_text]:fill-gray-400" />
+            <YAxis domain={[1, 5]} ticks={[1, 2, 3, 4, 5]} tick={{ fontSize: 12 }} width={30} className="[&_text]:fill-gray-500 dark:[&_text]:fill-gray-400" />
             <Tooltip
-              formatter={(value) => [`${value}/5`, "Energy"]}
+              content={<ChartTooltip formatter={(v) => [`${v}/5`, "Energy"]} />}
+            />
+            <Area
+              type="monotone"
+              dataKey="energyLevel"
+              fill="url(#energyGradient)"
+              stroke="none"
             />
             <Line
               type="monotone"

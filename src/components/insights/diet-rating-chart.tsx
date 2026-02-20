@@ -10,6 +10,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ChartTooltip } from "@/components/chart-tooltip";
 import { TimeSeriesPoint } from "@/lib/analysis";
 import { CHART_COLORS } from "@/lib/chart-config";
 
@@ -20,7 +21,7 @@ interface DietRatingChartProps {
 export function DietRatingChart({ data }: DietRatingChartProps) {
   if (data.length < 2) {
     return (
-      <Card>
+      <Card className="dark:bg-gray-900">
         <CardHeader>
           <CardTitle className="text-base">Diet Rating</CardTitle>
         </CardHeader>
@@ -34,18 +35,18 @@ export function DietRatingChart({ data }: DietRatingChartProps) {
   }
 
   return (
-    <Card>
+    <Card className="dark:bg-gray-900">
       <CardHeader>
         <CardTitle className="text-base">Diet Rating</CardTitle>
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={250}>
           <BarChart data={data}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-            <XAxis dataKey="dateLabel" tick={{ fontSize: 12 }} />
-            <YAxis domain={[0, 5]} ticks={[0, 1, 2, 3, 4, 5]} tick={{ fontSize: 12 }} width={30} />
+            <CartesianGrid strokeDasharray="3 3" className="[stroke:#e5e7eb] dark:[stroke:#4b5563]" />
+            <XAxis dataKey="dateLabel" tick={{ fontSize: 12 }} className="[&_text]:fill-gray-500 dark:[&_text]:fill-gray-400" />
+            <YAxis domain={[0, 5]} ticks={[0, 1, 2, 3, 4, 5]} tick={{ fontSize: 12 }} width={30} className="[&_text]:fill-gray-500 dark:[&_text]:fill-gray-400" />
             <Tooltip
-              formatter={(value) => [`${value}/5`, "Diet"]}
+              content={<ChartTooltip formatter={(v) => [`${v}/5`, "Diet"]} />}
             />
             <Bar
               dataKey="dietRating"

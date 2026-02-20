@@ -51,6 +51,20 @@ const config: Config = {
   				'5': 'hsl(var(--chart-5))'
   			}
   		},
+  		keyframes: {
+  			'fade-in-up': {
+  				from: { opacity: '0', transform: 'translateY(8px)' },
+  				to: { opacity: '1', transform: 'translateY(0)' },
+  			},
+  			'fade-in': {
+  				from: { opacity: '0' },
+  				to: { opacity: '1' },
+  			},
+  		},
+  		animation: {
+  			'fade-in-up': 'fade-in-up 0.4s ease-out both',
+  			'fade-in': 'fade-in 0.3s ease-out both',
+  		},
   		borderRadius: {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',
